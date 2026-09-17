@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quiz Master</title>
+    <title>Kon Banega Bhoolku</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,8 +17,8 @@
     <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
 
     <main class="app" aria-live="polite">
-      <h1 class="brand">Quiz Master</h1>
-      <p class="subtitle">Fast rounds. Clear feedback. Real momentum.</p>
+      <h1 class="brand">Kon Banega Bhoolku</h1>
+      <p class="subtitle">A KBC-style quiz board for your round-based game.</p>
 
       <section id="global-error" class="global-error hidden" role="alert"></section>
 
@@ -42,46 +42,78 @@
       </section>
 
       <section id="quiz-screen" class="screen" aria-labelledby="quiz-title" aria-hidden="true">
-        <div class="panel quiz-panel" id="question-shell">
-          <header class="quiz-header">
-            <h2 id="quiz-title">General Knowledge Sprint</h2>
-            <button
-              id="sound-toggle"
-              class="btn btn-ghost"
-              aria-pressed="true"
-              aria-label="Toggle feedback sounds"
-              type="button"
-            >
-              Sound: On
-            </button>
-          </header>
+        <div class="quiz-layout">
+          <aside class="round-rail" aria-label="Round options">
+            <div class="round-rail-header">
+              <span class="round-rail-kicker">Rounds</span>
+              <strong class="round-rail-title">Tap to switch</strong>
+            </div>
+            <div id="round-options" class="round-options"></div>
+          </aside>
 
-          <div class="meta-row">
-            <p id="question-counter" class="counter">Question 1 / 10</p>
-            <div id="timer-pill" class="timer-pill" aria-live="assertive">Time Left: 30s</div>
-          </div>
+          <div class="panel quiz-panel" id="question-shell">
+            <div class="quiz-topbar">
+              <h2 id="quiz-title" class="quiz-board-title">1st Round</h2>
+              <p id="quiz-subtitle" class="quiz-board-subtitle">GK / History / Spiritual</p>
+            </div>
+            <header class="quiz-header">
+              <button
+                id="sound-toggle"
+                class="btn btn-ghost"
+                aria-pressed="true"
+                aria-label="Toggle feedback sounds"
+                type="button"
+              >
+                Sound: On
+              </button>
+            </header>
 
-          <div class="progress-track" aria-hidden="true">
-            <div id="quiz-progress" class="progress-fill"></div>
-          </div>
+            <div class="meta-row">
+              <p id="question-counter" class="counter">Question 1 / 10</p>
+            </div>
 
-          <div class="timer-track" aria-hidden="true">
-            <div id="timer-progress" class="timer-fill"></div>
-          </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="quiz-progress" class="progress-fill"></div>
+            </div>
 
-          <article class="question-block" aria-live="polite">
-            <h3 id="question-text">Question text</h3>
-            <div id="options-container" class="options" role="list"></div>
-          </article>
+            <div class="timer-track" aria-hidden="true">
+              <div id="timer-progress" class="timer-fill"></div>
+            </div>
 
-          <div id="feedback-area" class="feedback-area" role="status" aria-live="polite">
-            <p id="feedback-message" class="feedback-message"></p>
-            <p id="feedback-detail" class="feedback-detail"></p>
-            <p id="explanation-text" class="explanation hidden"></p>
-          </div>
+            <div id="timer-shell" class="timer-shell" aria-live="assertive">
+              <span class="timer-side timer-side-left" aria-hidden="true">
+                <span id="timer-left-fill" class="timer-side-fill"></span>
+              </span>
+              <span id="timer-center" class="timer-center">30</span>
+              <span class="timer-side timer-side-right" aria-hidden="true">
+                <span id="timer-right-fill" class="timer-side-fill"></span>
+              </span>
+            </div>
 
-          <div class="actions">
-            <button id="check-btn" class="btn btn-primary" disabled>Check Answer</button>
+            <article class="question-block" aria-live="polite">
+              <h3 id="question-text">Question text</h3>
+              <p id="question-translation" class="question-translation hidden"></p>
+              <div id="options-container" class="options" role="list"></div>
+            </article>
+
+            <div id="feedback-area" class="feedback-area" role="status" aria-live="polite">
+              <p id="feedback-message" class="feedback-message"></p>
+              <p id="feedback-detail" class="feedback-detail"></p>
+              <p id="explanation-text" class="explanation hidden"></p>
+            </div>
+
+            <div class="actions">
+              <button id="check-btn" class="btn btn-primary" disabled>Check Answer</button>
+            </div>
+
+            <section id="round-transition" class="round-transition hidden" aria-live="polite" aria-labelledby="round-transition-title">
+              <div class="round-transition-card">
+                <p class="round-kicker">Round Complete</p>
+                <h3 id="round-transition-title">Next round is ready</h3>
+                <p id="round-transition-text" class="round-transition-text"></p>
+                <button id="continue-round-btn" class="btn btn-primary">Continue -></button>
+              </div>
+            </section>
           </div>
         </div>
       </section>
@@ -113,6 +145,12 @@
           </div>
 
           <button id="restart-btn" class="btn btn-primary">Restart Quiz</button>
+
+          <section class="bonus-round-panel" aria-labelledby="bonus-round-title">
+            <h3 id="bonus-round-title">3rd Round: Prasang Round</h3>
+            <p class="bonus-round-note">Discussion prompts from the attached document:</p>
+            <div id="bonus-round-container" class="bonus-round-grid"></div>
+          </section>
         </div>
       </section>
     </main>

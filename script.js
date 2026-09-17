@@ -2,6 +2,8 @@ const QUIZ_DURATION = 30;
 
 const state = {
   questions: [],
+  rounds: [],
+  bonusRound: null,
   currentQuestionIndex: 0,
   selectedOptionIndex: null,
   correctAnswers: 0,
@@ -13,13 +15,21 @@ const state = {
   isChecking: false,
   activeQuestionToken: 0,
   soundEnabled: true,
+  pendingQuestionIndex: null,
+  transitionQuestionIndex: null,
 };
 
 const ui = {
   introScreen: document.getElementById("intro-screen"),
   quizScreen: document.getElementById("quiz-screen"),
   resultsScreen: document.getElementById("results-screen"),
+  quizTitle: document.getElementById("quiz-title"),
+  quizSubtitle: document.getElementById("quiz-subtitle"),
   questionShell: document.getElementById("question-shell"),
+  roundTransition: document.getElementById("round-transition"),
+  roundTransitionTitle: document.getElementById("round-transition-title"),
+  roundTransitionText: document.getElementById("round-transition-text"),
+  continueRoundBtn: document.getElementById("continue-round-btn"),
   globalError: document.getElementById("global-error"),
   validationNote: document.getElementById("validation-note"),
   startBtn: document.getElementById("start-btn"),
@@ -28,9 +38,14 @@ const ui = {
   soundToggle: document.getElementById("sound-toggle"),
   questionCounter: document.getElementById("question-counter"),
   quizProgress: document.getElementById("quiz-progress"),
-  timerPill: document.getElementById("timer-pill"),
+  roundOptions: document.getElementById("round-options"),
+  timerShell: document.getElementById("timer-shell"),
+  timerCenter: document.getElementById("timer-center"),
+  timerLeftFill: document.getElementById("timer-left-fill"),
+  timerRightFill: document.getElementById("timer-right-fill"),
   timerProgress: document.getElementById("timer-progress"),
   questionText: document.getElementById("question-text"),
+  questionTranslation: document.getElementById("question-translation"),
   optionsContainer: document.getElementById("options-container"),
   feedbackArea: document.getElementById("feedback-area"),
   feedbackMessage: document.getElementById("feedback-message"),
@@ -43,6 +58,7 @@ const ui = {
   statWrong: document.getElementById("stat-wrong"),
   statUnanswered: document.getElementById("stat-unanswered"),
   statTotal: document.getElementById("stat-total"),
+  bonusRoundContainer: document.getElementById("bonus-round-container"),
   confettiLayer: document.getElementById("confetti-layer"),
 };
 
@@ -75,35 +91,23 @@ async function loadQuestions() {
       throw new Error("Question file could not be loaded.");
     }
 
-    const rawQuestions = await response.json();
-    if (!Array.isArray(rawQuestions)) {
-      throw new Error("Question data format is invalid.");
-    }
+    const rawData = await response.json();
+    const normalized = normalizeQuizData(rawData);
 
-    const validQuestions = [];
-    let invalidCount = 0;
-
-    rawQuestions.forEach((item) => {
-      if (isValidQuestion(item)) {
-        validQuestions.push(item);
-      } else {
-        invalidCount += 1;
-      }
-    });
-
-    if (rawQuestions.length === 0) {
+    if (normalized.questions.length === 0) {
       throw new Error("The question list is empty.");
     }
 
-    if (validQuestions.length === 0) {
-      throw new Error("No valid questions found. Check question format.");
-    }
-
-    state.questions = validQuestions;
+    state.questions = normalized.questions;
+    state.rounds = normalized.rounds;
+    state.bonusRound = normalized.bonusRound;
+    document.title = normalized.quizTitle;
     ui.startBtn.disabled = false;
+    renderRoundOptions();
+    renderBonusRoundPrompts();
 
-    if (invalidCount > 0) {
-      ui.validationNote.textContent = `${invalidCount} invalid question(s) were skipped.`;
+    if (normalized.invalidCount > 0) {
+      ui.validationNote.textContent = `${normalized.invalidCount} invalid question(s) were skipped.`;
       ui.validationNote.classList.remove("hidden");
     } else {
       ui.validationNote.classList.add("hidden");
@@ -127,6 +131,9 @@ function isValidQuestion(question) {
   if (typeof question.question !== "string" || question.question.trim().length === 0) {
     return false;
   }
+  if (question.answerMode === "text") {
+    return typeof question.correctAnswerText === "string" && question.correctAnswerText.trim().length > 0;
+  }
   if (!Array.isArray(question.options) || question.options.length !== 4) {
     return false;
   }
@@ -137,6 +144,70 @@ function isValidQuestion(question) {
     return false;
   }
   return true;
+}
+
+function normalizeQuizData(rawData) {
+  if (Array.isArray(rawData)) {
+    const validQuestions = [];
+    let invalidCount = 0;
+
+    rawData.forEach((item) => {
+      if (isValidQuestion(item)) {
+        validQuestions.push({
+          ...item,
+          roundId: item.roundId || "round-1",
+          roundTitle: item.roundTitle || "Round 1",
+          roundSubtitle: item.roundSubtitle || "Quiz",
+        });
+      } else {
+        invalidCount += 1;
+      }
+    });
+
+    return {
+      quizTitle: "Quiz Master",
+      questions: validQuestions,
+      rounds: [],
+      bonusRound: null,
+      invalidCount,
+    };
+  }
+
+  if (!rawData || typeof rawData !== "object") {
+    throw new Error("Question data format is invalid.");
+  }
+
+  const rounds = Array.isArray(rawData.rounds) ? rawData.rounds : [];
+  const flattenedQuestions = [];
+  let invalidCount = 0;
+
+  rounds.forEach((round, roundIndex) => {
+    if (!round || typeof round !== "object" || !Array.isArray(round.questions)) {
+      invalidCount += 1;
+      return;
+    }
+
+    round.questions.forEach((question) => {
+      if (isValidQuestion(question)) {
+        flattenedQuestions.push({
+          ...question,
+          roundId: round.id || `round-${roundIndex + 1}`,
+          roundTitle: round.title || `Round ${roundIndex + 1}`,
+          roundSubtitle: round.subtitle || "Quiz",
+        });
+      } else {
+        invalidCount += 1;
+      }
+    });
+  });
+
+  return {
+    quizTitle: rawData.quizTitle || "Quiz Master",
+    questions: flattenedQuestions,
+    rounds,
+    bonusRound: Array.isArray(rawData.bonusRound?.prompts) ? rawData.bonusRound : null,
+    invalidCount,
+  };
 }
 
 function startQuiz() {
@@ -152,10 +223,48 @@ function startQuiz() {
   state.selectedOptionIndex = null;
   state.hasAnswered = false;
   state.isChecking = false;
+  state.pendingQuestionIndex = null;
+  state.transitionQuestionIndex = null;
   state.activeQuestionToken += 1;
 
   setScreen("quiz");
+  hideRoundTransition();
   loadQuestion();
+}
+
+function renderRoundOptions() {
+  if (!ui.roundOptions) {
+    return;
+  }
+
+  ui.roundOptions.innerHTML = "";
+
+  state.rounds.forEach((round, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "round-option";
+    button.textContent = round.title || `Round ${index + 1}`;
+    button.title = round.subtitle || round.title || `Round ${index + 1}`;
+    button.addEventListener("click", () => jumpToRound(round.id));
+    ui.roundOptions.appendChild(button);
+  });
+}
+
+function jumpToRound(roundId) {
+  const startIndex = state.questions.findIndex((question) => question.roundId === roundId);
+  if (startIndex === -1) {
+    return;
+  }
+
+  stopTimer();
+  state.currentQuestionIndex = startIndex;
+  state.selectedOptionIndex = null;
+  state.hasAnswered = false;
+  state.isChecking = false;
+  state.pendingQuestionIndex = null;
+  state.transitionQuestionIndex = null;
+  loadQuestion();
+  updateRoundOptionsActiveState();
 }
 
 function loadQuestion() {
@@ -172,25 +281,35 @@ function loadQuestion() {
   state.activeQuestionToken += 1;
 
   ui.questionCounter.textContent = `Question ${state.currentQuestionIndex + 1} / ${state.questions.length}`;
+  ui.quizTitle.textContent = getRoundLabel(question);
+  ui.quizSubtitle.textContent = question.roundSubtitle || "";
+  ui.quizSubtitle.classList.toggle("hidden", !question.roundSubtitle);
   ui.questionText.textContent = question.question;
+  const shouldShowTranslation = isHindiText(question.translation);
+  ui.questionTranslation.textContent = shouldShowTranslation ? question.translation : "";
+  ui.questionTranslation.classList.toggle("hidden", !shouldShowTranslation);
   ui.questionShell.classList.remove("question-swap");
   void ui.questionShell.offsetWidth;
   ui.questionShell.classList.add("question-swap");
 
   ui.optionsContainer.innerHTML = "";
-  const labels = ["A", "B", "C", "D"];
+  if (isTextAnswerQuestion(question)) {
+    renderTextAnswerKite(question);
+  } else {
+    const labels = ["A", "B", "C", "D"];
 
-  question.options.forEach((optionText, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "option-btn";
-    btn.setAttribute("role", "listitem");
-    btn.setAttribute("aria-label", `Option ${index + 1}: ${optionText}`);
-    btn.dataset.optionIndex = String(index);
-    btn.innerHTML = `<strong>${labels[index]}.</strong> ${escapeHtml(optionText)}`;
-    btn.addEventListener("click", () => selectOption(index));
-    ui.optionsContainer.appendChild(btn);
-  });
+    question.options.forEach((optionText, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.setAttribute("role", "listitem");
+      btn.setAttribute("aria-label", `Option ${index + 1}: ${optionText}`);
+      btn.dataset.optionIndex = String(index);
+      btn.innerHTML = `<strong>${labels[index]}.</strong> ${escapeHtml(optionText)}`;
+      btn.addEventListener("click", () => selectOption(index));
+      ui.optionsContainer.appendChild(btn);
+    });
+  }
 
   ui.feedbackMessage.textContent = "";
   ui.feedbackDetail.textContent = "";
@@ -200,10 +319,33 @@ function loadQuestion() {
   ui.checkBtn.disabled = true;
   ui.checkBtn.textContent = "Check Answer";
   ui.checkBtn.dataset.mode = "check";
+  ui.checkBtn.dataset.textReveal = isTextAnswerQuestion(question) ? "true" : "false";
 
+  if (isTextAnswerQuestion(question)) {
+    ui.checkBtn.disabled = false;
+  }
+
+  hideRoundTransition();
   updateProgress();
   updateTimerUI();
+  updateRoundOptionsActiveState();
   startTimer(state.activeQuestionToken);
+}
+
+function updateRoundOptionsActiveState() {
+  if (!ui.roundOptions) {
+    return;
+  }
+
+  const currentQuestion = state.questions[state.currentQuestionIndex];
+  const currentRoundId = currentQuestion ? currentQuestion.roundId : null;
+
+  Array.from(ui.roundOptions.querySelectorAll(".round-option")).forEach((button, index) => {
+    const round = state.rounds[index];
+    const isActive = round && round.id === currentRoundId;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-current", isActive ? "true" : "false");
+  });
 }
 
 function selectOption(index) {
@@ -221,12 +363,38 @@ function selectOption(index) {
   ui.checkBtn.disabled = false;
 }
 
+function isTextAnswerQuestion(question) {
+  return question.answerMode === "text";
+}
+
+function isHindiText(value) {
+  return typeof value === "string" && /[\u0900-\u097F]/.test(value);
+}
+
+function renderTextAnswerKite(question) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "text-answer-kite";
+
+  const answer = document.createElement("span");
+  answer.className = "text-answer-reveal hidden";
+  answer.textContent = question.correctAnswerText;
+
+  wrapper.appendChild(answer);
+  ui.optionsContainer.appendChild(wrapper);
+}
+
 function checkAnswer() {
-  if (state.hasAnswered || state.isChecking || state.selectedOptionIndex === null) {
+  if (state.hasAnswered || state.isChecking) {
     return;
   }
 
   const question = state.questions[state.currentQuestionIndex];
+  const isTextQuestion = isTextAnswerQuestion(question);
+
+  if (!isTextQuestion && state.selectedOptionIndex === null) {
+    return;
+  }
+
   state.isChecking = true;
   state.hasAnswered = true;
   ui.checkBtn.disabled = true;
@@ -234,13 +402,16 @@ function checkAnswer() {
 
   lockOptionButtons();
 
-  const selectedIndex = state.selectedOptionIndex;
-  const isCorrect = selectedIndex === question.correctAnswer;
-
-  if (isCorrect) {
-    handleCorrectAnswer(question);
+  if (isTextQuestion) {
+    handleRevealAnswer(question);
   } else {
-    handleWrongAnswer(question);
+    const isCorrect = state.selectedOptionIndex === question.correctAnswer;
+
+    if (isCorrect) {
+      handleCorrectAnswer(question);
+    } else {
+      handleWrongAnswer(question);
+    }
   }
 
   maybeShowExplanation(question);
@@ -248,6 +419,20 @@ function checkAnswer() {
   ui.checkBtn.textContent = "Next Question ->";
   ui.checkBtn.dataset.mode = "next";
   state.isChecking = false;
+}
+
+function handleRevealAnswer(question) {
+  ui.feedbackMessage.textContent = "";
+  ui.feedbackDetail.textContent = "";
+
+  const textAnswerKite = ui.optionsContainer.querySelector(".text-answer-kite");
+  if (textAnswerKite) {
+    const reveal = textAnswerKite.querySelector(".text-answer-reveal");
+    if (reveal) {
+      reveal.classList.remove("hidden");
+    }
+    textAnswerKite.classList.add("correct");
+  }
 }
 
 function handleCorrectAnswer(question) {
@@ -266,12 +451,21 @@ function handleCorrectAnswer(question) {
 function handleWrongAnswer(question) {
   state.wrongAnswers += 1;
 
-  const optionButtons = getOptionButtons();
-  optionButtons[state.selectedOptionIndex].classList.add("wrong");
-  optionButtons[question.correctAnswer].classList.add("correct");
-
   ui.feedbackMessage.textContent = "❌ Not quite!";
-  ui.feedbackDetail.textContent = `The correct answer is: ${question.options[question.correctAnswer]}`;
+  ui.feedbackDetail.textContent = isTextAnswerQuestion(question)
+    ? `The correct answer is: ${question.correctAnswerText}`
+    : `The correct answer is: ${question.options[question.correctAnswer]}`;
+
+  if (!isTextAnswerQuestion(question)) {
+    const optionButtons = getOptionButtons();
+    optionButtons[state.selectedOptionIndex].classList.add("wrong");
+    optionButtons[question.correctAnswer].classList.add("correct");
+  } else {
+    const textAnswerKite = ui.optionsContainer.querySelector(".text-answer-kite");
+    if (textAnswerKite) {
+      textAnswerKite.classList.add("wrong");
+    }
+  }
 }
 
 function handleTimeUp(token) {
@@ -313,17 +507,27 @@ function nextQuestion() {
     return;
   }
 
-  state.currentQuestionIndex += 1;
-  if (state.currentQuestionIndex >= state.questions.length) {
+  const nextIndex = state.currentQuestionIndex + 1;
+  if (nextIndex >= state.questions.length) {
     showResults();
     return;
   }
 
+  const currentQuestion = state.questions[state.currentQuestionIndex];
+  const nextQuestion = state.questions[nextIndex];
+
+  if (currentQuestion.roundId !== nextQuestion.roundId) {
+    showRoundTransition(nextIndex);
+    return;
+  }
+
+  state.currentQuestionIndex = nextIndex;
   loadQuestion();
 }
 
 function showResults() {
   stopTimer();
+  hideRoundTransition();
   setScreen("results");
 
   const total = state.questions.length;
@@ -355,6 +559,7 @@ function getPerformanceMessage(percent) {
 
 function restartQuiz() {
   stopTimer();
+  hideRoundTransition();
   state.currentQuestionIndex = 0;
   state.correctAnswers = 0;
   state.wrongAnswers = 0;
@@ -362,10 +567,67 @@ function restartQuiz() {
   state.selectedOptionIndex = null;
   state.hasAnswered = false;
   state.isChecking = false;
+  state.pendingQuestionIndex = null;
+  state.transitionQuestionIndex = null;
   state.activeQuestionToken += 1;
 
-  setScreen("quiz");
+  setScreen("intro");
+}
+
+function showRoundTransition(nextQuestionIndex) {
+  const nextQuestion = state.questions[nextQuestionIndex];
+  state.pendingQuestionIndex = nextQuestionIndex;
+  state.transitionQuestionIndex = nextQuestionIndex;
+  ui.roundTransitionTitle.textContent = nextQuestion.roundTitle;
+  ui.roundTransitionText.textContent = `${nextQuestion.roundSubtitle} is up next. Tap continue to begin the next round.`;
+  ui.roundTransition.classList.remove("hidden");
+  ui.checkBtn.disabled = true;
+  ui.checkBtn.dataset.mode = "check";
+  ui.checkBtn.textContent = "Check Answer";
+}
+
+function hideRoundTransition() {
+  ui.roundTransition.classList.add("hidden");
+  state.pendingQuestionIndex = null;
+  state.transitionQuestionIndex = null;
+}
+
+function continueRound() {
+  if (state.pendingQuestionIndex === null) {
+    return;
+  }
+
+  state.currentQuestionIndex = state.pendingQuestionIndex;
+  hideRoundTransition();
   loadQuestion();
+}
+
+function getRoundLabel(question) {
+  if (!question.roundTitle) {
+    return "Round 1";
+  }
+
+  return question.roundTitle;
+}
+
+function renderBonusRoundPrompts() {
+  if (!ui.bonusRoundContainer) {
+    return;
+  }
+
+  const prompts = state.bonusRound?.prompts || [];
+  ui.bonusRoundContainer.innerHTML = "";
+
+  if (!prompts.length) {
+    return;
+  }
+
+  prompts.forEach((prompt, index) => {
+    const item = document.createElement("div");
+    item.className = "bonus-round-item";
+    item.textContent = `${index + 1}. ${prompt}`;
+    ui.bonusRoundContainer.appendChild(item);
+  });
 }
 
 function startTimer(token) {
@@ -403,19 +665,22 @@ function updateProgress() {
 }
 
 function updateTimerUI() {
-  ui.timerPill.textContent = `Time Left: ${state.timeLeft}s`;
+  ui.timerCenter.textContent = String(state.timeLeft);
 
-  const timerPercent = Math.max(0, (state.timeLeft / QUIZ_DURATION) * 100);
-  ui.timerProgress.style.width = `${timerPercent}%`;
+  const timerPercent = Math.max(0, state.timeLeft / QUIZ_DURATION);
+  const timerWidth = `${timerPercent * 100}%`;
+  ui.timerLeftFill.style.width = timerWidth;
+  ui.timerRightFill.style.width = timerWidth;
+  ui.timerProgress.style.width = timerWidth;
 
-  ui.timerPill.classList.remove("warning", "critical");
+  ui.timerShell.classList.remove("warning", "critical");
   ui.timerProgress.classList.remove("warning", "critical");
 
   if (state.timeLeft <= 5) {
-    ui.timerPill.classList.add("critical");
+    ui.timerShell.classList.add("critical");
     ui.timerProgress.classList.add("critical");
   } else if (state.timeLeft <= 10) {
-    ui.timerPill.classList.add("warning");
+    ui.timerShell.classList.add("warning");
     ui.timerProgress.classList.add("warning");
   }
 }
@@ -428,6 +693,13 @@ function lockOptionButtons() {
   getOptionButtons().forEach((button) => {
     button.disabled = true;
   });
+}
+
+function normalizeAnswer(value) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0900-\u097f]+/gu, "")
+    .trim();
 }
 
 function showGlobalError(message) {
@@ -516,6 +788,12 @@ function handleKeyboardControls(event) {
     return;
   }
 
+  if (!ui.roundTransition.classList.contains("hidden") && event.key === "Enter") {
+    continueRound();
+    event.preventDefault();
+    return;
+  }
+
   const key = event.key;
 
   if (["1", "2", "3", "4"].includes(key) && !state.hasAnswered) {
@@ -552,6 +830,7 @@ function escapeHtml(value) {
 
 ui.startBtn.addEventListener("click", startQuiz);
 ui.checkBtn.addEventListener("click", onPrimaryAction);
+ui.continueRoundBtn.addEventListener("click", continueRound);
 ui.restartBtn.addEventListener("click", restartQuiz);
 ui.soundToggle.addEventListener("click", toggleSound);
 document.addEventListener("keydown", handleKeyboardControls);

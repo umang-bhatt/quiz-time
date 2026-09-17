@@ -1,74 +1,196 @@
-[
-  {
-    "id": 1,
-    "question": "What is the capital of India?",
-    "options": ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
-    "correctAnswer": 1,
-    "explanation": "New Delhi is the capital city and the seat of India's government."
-  },
-  {
-    "id": 2,
-    "question": "Which language is primarily used for styling web pages?",
-    "options": ["HTML", "JavaScript", "CSS", "Python"],
-    "correctAnswer": 2,
-    "explanation": "CSS controls layout, colors, typography, and visual presentation of web pages."
-  },
-  {
-    "id": 3,
-    "question": "Which planet is known as the Red Planet?",
-    "options": ["Earth", "Mars", "Jupiter", "Venus"],
-    "correctAnswer": 1,
-    "explanation": "Mars appears reddish because iron-rich dust on its surface oxidizes."
-  },
-  {
-    "id": 4,
-    "question": "What does HTTP stand for?",
-    "options": [
-      "HyperText Transfer Protocol",
-      "HighText Transport Program",
-      "Hyper Transfer Text Process",
-      "Host Transfer Type Protocol"
-    ],
-    "correctAnswer": 0
-  },
-  {
-    "id": 5,
-    "question": "Which data type is used to store true/false values in JavaScript?",
-    "options": ["Number", "Boolean", "String", "Array"],
-    "correctAnswer": 1,
-    "explanation": "Boolean values represent two states: true or false."
-  },
-  {
-    "id": 6,
-    "question": "Which HTML element is used for the largest heading?",
-    "options": ["<heading>", "<h6>", "<h1>", "<header>"],
-    "correctAnswer": 2
-  },
-  {
-    "id": 7,
-    "question": "Which symbol is used for single-line comments in JavaScript?",
-    "options": ["<!-- -->", "//", "/* */", "#"],
-    "correctAnswer": 1,
-    "explanation": "Double slash starts a single-line comment in JavaScript."
-  },
-  {
-    "id": 8,
-    "question": "What is the output type of the expression 5 > 3 in JavaScript?",
-    "options": ["Number", "Boolean", "String", "Undefined"],
-    "correctAnswer": 1
-  },
-  {
-    "id": 9,
-    "question": "Which method converts a JSON string into a JavaScript object?",
-    "options": ["JSON.stringify()", "JSON.convert()", "JSON.parse()", "JSON.object()"],
-    "correctAnswer": 2,
-    "explanation": "JSON.parse() reads JSON text and returns the corresponding JavaScript value."
-  },
-  {
-    "id": 10,
-    "question": "Which CSS property controls the space outside an element's border?",
-    "options": ["padding", "border-spacing", "margin", "gap"],
-    "correctAnswer": 2,
-    "explanation": "Margin controls external spacing, while padding controls internal spacing."
+{
+  "quizTitle": "Kon Banega Bhoolku",
+  "rounds": [
+    {
+      "id": "round-1",
+      "title": "1st Round",
+      "subtitle": "GK / History / Spiritual",
+      "questions": [
+        {
+          "id": 1,
+          "question": "ISRO stands for:",
+          "options": ["Indian Space Research Organisation", "International Space Research Office", "Indian Scientific Research Organisation", "Indian Satellite Research Office"],
+          "correctAnswer": 0
+        },
+        {
+          "id": 2,
+          "question": "GST stands for:",
+          "options": ["General Sales Tax", "Goods and Services Tax", "Government Service Tax", "Goods Supply Tariff"],
+          "correctAnswer": 1
+        },
+        {
+          "id": 3,
+          "question": "RBI stands for:",
+          "options": ["Reserve Bank of India", "Regional Bank of India", "Reserve Bureau of India", "Rural Bank of India"],
+          "correctAnswer": 0
+        },
+        {
+          "id": 4,
+          "question": "How many days are there in a leap year?",
+          "options": ["365", "366", "364", "360"],
+          "correctAnswer": 1
+        },
+        {
+          "id": 5,
+          "question": "Which is the fastest land animal?",
+          "options": ["Panther", "Tiger", "Cheetah", "Leopard"],
+          "correctAnswer": 2
+        },
+        {
+          "id": 6,
+          "question": "What is the main source of energy for Earth?",
+          "options": ["The Moon", "The Sun", "Wind", "Water"],
+          "correctAnswer": 1
+        },
+        {
+          "id": 7,
+          "question": "Who was the first person to travel into space?",
+          "options": ["Neil Armstrong", "Yuri Gagarin", "Rakesh Sharma", "Buzz Aldrin"],
+          "correctAnswer": 1
+        },
+        {
+          "id": 8,
+          "question": "Shivaji Maharaj was crowned at which fort?",
+          "options": ["Pratapgad", "Raigad", "Sinhagad", "Panhala"],
+          "correctAnswer": 1
+        },
+        {
+          "id": 9,
+          "question": "Who was the first Prime Minister of independent India?",
+          "options": ["Rajendra Prasad", "Jawaharlal Nehru", "Lal Bahadur Shastri", "Sardar Patel"],
+          "correctAnswer": 1
+        },
+        {
+          "id": 10,
+          "question": "What is Lord Swaminarayan's birth date?",
+          "options": ["3rd April 1781", "3rd April 1782", "14th April 1781", "14th April 1782"],
+          "correctAnswer": 0
+        },
+        {
+          "id": 11,
+          "question": "What was Gunatitanand Swamiji's name prior to his initiation into sainthood (Purvashram Name)?",
+          "options": ["Jina Bhai", "Mulji Sharma", "Pragji", "Bholenath Sharma"],
+          "correctAnswer": 1
+        },
+        {
+          "id": 12,
+          "question": "At what age did Ghanshyam leave his house for van-vichran?",
+          "options": ["10 years", "12 years", "11 years", "9 years"],
+          "correctAnswer": 2
+        },
+        {
+          "id": 13,
+          "question": "Where was Mulji Sharma (Gunatitanand Swamiji) born?",
+          "options": ["Vanthali", "Dabhan", "Mahuva", "Bhadra village"],
+          "correctAnswer": 3
+        },
+        {
+          "id": 14,
+          "question": "What was Shastriji Maharaj's name prior to his initiation into sainthood (Purvashram Name)?",
+          "options": ["Govind bhai", "Dungar Patel", "Shravan Bhai", "Yagnapurush Das"],
+          "correctAnswer": 1
+        },
+        {
+          "id": 15,
+          "question": "What was Yogiji Maharaj's name prior to his initiation into sainthood (Purvashram Name)?",
+          "options": ["Jina bhai", "Dharmdev", "Gopaldas", "Dhoribhai"],
+          "correctAnswer": 0
+        }
+      ]
+    },
+    {
+      "id": "round-2",
+      "title": "2nd Round",
+      "subtitle": "Buzzer Round - Riddles + Spiritual",
+      "questions": [
+        {
+          "id": 16,
+          "question": "What has a head and a tail but no body?",
+          "translation": "Coin / Sikka",
+          "answerMode": "text",
+          "correctAnswerText": "Coin"
+        },
+        {
+          "id": 17,
+          "question": "What can fill a room but takes up no space?",
+          "translation": "ऐसी कौन-सी चीज़ है जो कमरा भर सकती है, लेकिन जगह नहीं घेरती?",
+          "answerMode": "text",
+          "correctAnswerText": "Light"
+        },
+        {
+          "id": 18,
+          "question": "Feed me and I live; give me a drink and I die. What am I?",
+          "translation": "मुझे खाना दो तो मैं जीवित रहता हूँ; मुझे पानी पिलाओ तो मैं मर जाता हूँ. मैं क्या हूँ?",
+          "answerMode": "text",
+          "correctAnswerText": "Fire"
+        },
+        {
+          "id": 19,
+          "question": "What follows you during the day but disappears in the dark?",
+          "translation": "Shadow / Parchai",
+          "answerMode": "text",
+          "correctAnswerText": "Shadow"
+        },
+        {
+          "id": 20,
+          "question": "I am always coming, but I never arrive. What am I?",
+          "translation": "मैं हमेशा आ रहा हूँ, लेकिन कभी पहुँचता नहीं हूँ. मैं क्या हूँ?",
+          "answerMode": "text",
+          "correctAnswerText": "Tomorrow"
+        },
+        {
+          "id": 21,
+          "question": "The more you take, the more you leave behind. What are they?",
+          "translation": "आप जितना अधिक लेते जाते हैं, उतना ही अधिक पीछे छोड़ते जाते हैं. वे क्या हैं?",
+          "answerMode": "text",
+          "correctAnswerText": "Footsteps"
+        },
+        {
+          "id": 22,
+          "question": "What was Prabhudasbhai's birth date?",
+          "answerMode": "text",
+          "correctAnswerText": "23rd May 1934"
+        },
+        {
+          "id": 23,
+          "question": "Where was Prabhudasbhai born?",
+          "answerMode": "text",
+          "correctAnswerText": "Asoj, Vadodara"
+        },
+        {
+          "id": 24,
+          "question": "Which were the favourite games of Prabhudasbhai?",
+          "answerMode": "text",
+          "correctAnswerText": "Cricket and Kabaddi"
+        },
+        {
+          "id": 25,
+          "question": "What was Guruhari P.P. Prabodh Swamiji's name prior to his initiation into sainthood (Purvashram Name)?",
+          "answerMode": "text",
+          "correctAnswerText": "Narottambhai Dhanjibhai Trangadiya"
+        },
+        {
+          "id": 26,
+          "question": "Where was Narottambhai born?",
+          "answerMode": "text",
+          "correctAnswerText": "Vanthli, Sorath"
+        },
+        {
+          "id": 27,
+          "question": "When did Guruhari Prabodh Swamiji get his Parshadi Diksha?",
+          "answerMode": "text",
+          "correctAnswerText": "01/06/1972"
+        }
+      ]
+    }
+  ],
+  "bonusRound": {
+    "title": "3rd Round",
+    "subtitle": "Prasang Round - 3 Prasang, 1 from each team",
+    "prompts": [
+      "Bhagwan Swaminarayan / Gunatitanand Swamiji - share 1 prasang",
+      "Shastriji Maharaj / Yogiji Maharaj - share 1 prasang",
+      "Hariprasad Swamiji / Prabodh Swamiji - share 1 prasang"
+    ]
   }
-]
+}
