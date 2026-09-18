@@ -13,12 +13,12 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div class="bg-photo" aria-hidden="true"></div>
     <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
     <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
 
     <main class="app" aria-live="polite">
       <h1 class="brand">Kon Banega Bhoolku</h1>
-      <p class="subtitle">A KBC-style quiz board for your round-based game.</p>
 
       <section id="global-error" class="global-error hidden" role="alert"></section>
 
@@ -28,7 +28,8 @@
           <ul class="rules-list">
             <li>Each question has 4 options.</li>
             <li>Only one option is correct.</li>
-            <li>You have <strong>30 seconds</strong> to answer each question.</li>
+            <li><strong>1st Round</strong> questions have <strong>45 seconds</strong> each.</li>
+            <li><strong>2nd Round</strong> questions have <strong>90 seconds</strong> each.</li>
             <li>Select an answer and press <strong>Check Answer</strong>.</li>
             <li>You cannot change your answer after checking it.</li>
             <li>Correct answers trigger a celebration animation.</li>
@@ -56,18 +57,6 @@
               <h2 id="quiz-title" class="quiz-board-title">1st Round</h2>
               <p id="quiz-subtitle" class="quiz-board-subtitle">GK / History / Spiritual</p>
             </div>
-            <header class="quiz-header">
-              <button
-                id="sound-toggle"
-                class="btn btn-ghost"
-                aria-pressed="true"
-                aria-label="Toggle feedback sounds"
-                type="button"
-              >
-                Sound: On
-              </button>
-            </header>
-
             <div class="meta-row">
               <p id="question-counter" class="counter">Question 1 / 10</p>
             </div>
@@ -118,39 +107,38 @@
         </div>
       </section>
 
-      <section id="results-screen" class="screen" aria-labelledby="results-title" aria-hidden="true">
-        <div class="panel results-panel">
-          <h2 id="results-title">Quiz Complete!</h2>
-          <p id="result-score" class="result-score">0 / 0</p>
-          <p id="result-percent" class="result-percent">0%</p>
-          <p id="result-message" class="result-message"></p>
+      <section id="results-screen" class="screen" aria-labelledby="bonus-title" aria-hidden="true">
+        <div class="quiz-layout">
+          <aside class="round-rail" aria-label="Round options">
+            <div class="round-rail-header">
+              <span class="round-rail-kicker">Rounds</span>
+              <strong class="round-rail-title">Tap to switch</strong>
+            </div>
+            <div id="results-round-options" class="round-options"></div>
+          </aside>
 
-          <div class="stats-grid">
-            <div class="stat-card">
-              <span class="stat-label">Correct</span>
-              <strong id="stat-correct">0</strong>
+          <div class="panel bonus-stage">
+            <div class="quiz-topbar">
+              <h2 id="bonus-title" class="quiz-board-title">3rd Round</h2>
+              <p id="bonus-subtitle" class="quiz-board-subtitle">Prasang Round - 3 Prasang, 1 from each team</p>
             </div>
-            <div class="stat-card">
-              <span class="stat-label">Wrong</span>
-              <strong id="stat-wrong">0</strong>
+
+            <div class="bonus-stage-inner">
+              <figure class="bonus-figure">
+                <img id="bonus-image" class="bonus-image" alt="Round 3 prompt illustration" />
+              </figure>
+
+              <section class="bonus-copy" aria-live="polite">
+                <p id="bonus-counter" class="counter">Prompt 1 / 3</p>
+                <h3 id="bonus-item-title" class="bonus-item-title">Bhagwan Swaminarayan and Gunatitanand Swami</h3>
+                <p id="bonus-item-prompt" class="bonus-item-prompt">Share 1 prasang about Bhagwan Swaminarayan or Gunatitanand Swami.</p>
+              </section>
             </div>
-            <div class="stat-card">
-              <span class="stat-label">Unanswered</span>
-              <strong id="stat-unanswered">0</strong>
-            </div>
-            <div class="stat-card">
-              <span class="stat-label">Total</span>
-              <strong id="stat-total">0</strong>
+
+            <div class="actions bonus-actions">
+              <button id="bonus-next-btn" class="btn btn-primary">Next -></button>
             </div>
           </div>
-
-          <button id="restart-btn" class="btn btn-primary">Restart Quiz</button>
-
-          <section class="bonus-round-panel" aria-labelledby="bonus-round-title">
-            <h3 id="bonus-round-title">3rd Round: Prasang Round</h3>
-            <p class="bonus-round-note">Discussion prompts from the attached document:</p>
-            <div id="bonus-round-container" class="bonus-round-grid"></div>
-          </section>
         </div>
       </section>
     </main>

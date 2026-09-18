@@ -5,6 +5,7 @@
       "id": "round-1",
       "title": "1st Round",
       "subtitle": "GK / History / Spiritual",
+      "durationSeconds": 45,
       "questions": [
         {
           "id": 1,
@@ -102,6 +103,7 @@
       "id": "round-2",
       "title": "2nd Round",
       "subtitle": "Buzzer Round - Riddles + Spiritual",
+      "durationSeconds": 90,
       "questions": [
         {
           "id": 16,
@@ -185,12 +187,30 @@
     }
   ],
   "bonusRound": {
+    "id": "round-3",
     "title": "3rd Round",
     "subtitle": "Prasang Round - 3 Prasang, 1 from each team",
+    "items": [
+      {
+        "title": "Bhagwan Swaminarayan and Gunatitanand Swami",
+        "prompt": "Share 1 prasang about Bhagwan Swaminarayan or Gunatitanand Swami.",
+        "image": "assets/round3/2.jpeg"
+      },
+      {
+        "title": "Shastriji Maharaj and Yogiji Maharaj",
+        "prompt": "Share 1 prasang about Shastriji Maharaj or Yogiji Maharaj.",
+        "image": "assets/round3/81R8Czrx3FL._SY879_.jpg"
+      },
+      {
+        "title": "Guruhari P.P. Hariprasad Swamiji Maharaj and H.D.H. Prabodhjivan Swamiji (Prabodh Swamiji)",
+        "prompt": "Share 1 prasang about Guruhari P.P. Hariprasad Swamiji Maharaj or H.D.H. Prabodhjivan Swamiji (Prabodh Swamiji).",
+        "image": "assets/round3/default.jpg"
+      }
+    ],
     "prompts": [
       "Bhagwan Swaminarayan / Gunatitanand Swamiji - share 1 prasang",
       "Shastriji Maharaj / Yogiji Maharaj - share 1 prasang",
-      "Hariprasad Swamiji / Prabodh Swamiji - share 1 prasang"
+      "Guruhari P.P. Hariprasad Swamiji Maharaj / H.D.H. Prabodhjivan Swamiji (Prabodh Swamiji) - share 1 prasang"
     ]
   }
 }

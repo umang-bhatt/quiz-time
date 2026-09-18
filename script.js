@@ -1,20 +1,22 @@
-const QUIZ_DURATION = 30;
+const DEFAULT_QUIZ_DURATION = 30;
 
 const state = {
   questions: [],
   rounds: [],
   bonusRound: null,
+  bonusRoundItems: [],
+  bonusItemIndex: 0,
   currentQuestionIndex: 0,
   selectedOptionIndex: null,
   correctAnswers: 0,
   wrongAnswers: 0,
   unansweredAnswers: 0,
   timerId: null,
-  timeLeft: QUIZ_DURATION,
+  timeLeft: DEFAULT_QUIZ_DURATION,
+  timerExpired: false,
   hasAnswered: false,
   isChecking: false,
   activeQuestionToken: 0,
-  soundEnabled: true,
   pendingQuestionIndex: null,
   transitionQuestionIndex: null,
 };
@@ -34,11 +36,10 @@ const ui = {
   validationNote: document.getElementById("validation-note"),
   startBtn: document.getElementById("start-btn"),
   checkBtn: document.getElementById("check-btn"),
-  restartBtn: document.getElementById("restart-btn"),
-  soundToggle: document.getElementById("sound-toggle"),
   questionCounter: document.getElementById("question-counter"),
   quizProgress: document.getElementById("quiz-progress"),
   roundOptions: document.getElementById("round-options"),
+  resultsRoundOptions: document.getElementById("results-round-options"),
   timerShell: document.getElementById("timer-shell"),
   timerCenter: document.getElementById("timer-center"),
   timerLeftFill: document.getElementById("timer-left-fill"),
@@ -51,14 +52,13 @@ const ui = {
   feedbackMessage: document.getElementById("feedback-message"),
   feedbackDetail: document.getElementById("feedback-detail"),
   explanationText: document.getElementById("explanation-text"),
-  resultScore: document.getElementById("result-score"),
-  resultPercent: document.getElementById("result-percent"),
-  resultMessage: document.getElementById("result-message"),
-  statCorrect: document.getElementById("stat-correct"),
-  statWrong: document.getElementById("stat-wrong"),
-  statUnanswered: document.getElementById("stat-unanswered"),
-  statTotal: document.getElementById("stat-total"),
-  bonusRoundContainer: document.getElementById("bonus-round-container"),
+  bonusTitle: document.getElementById("bonus-title"),
+  bonusSubtitle: document.getElementById("bonus-subtitle"),
+  bonusImage: document.getElementById("bonus-image"),
+  bonusCounter: document.getElementById("bonus-counter"),
+  bonusItemTitle: document.getElementById("bonus-item-title"),
+  bonusItemPrompt: document.getElementById("bonus-item-prompt"),
+  bonusNextBtn: document.getElementById("bonus-next-btn"),
   confettiLayer: document.getElementById("confetti-layer"),
 };
 
@@ -101,10 +101,10 @@ async function loadQuestions() {
     state.questions = normalized.questions;
     state.rounds = normalized.rounds;
     state.bonusRound = normalized.bonusRound;
+    state.bonusRoundItems = normalized.bonusRound?.items || [];
     document.title = normalized.quizTitle;
     ui.startBtn.disabled = false;
     renderRoundOptions();
-    renderBonusRoundPrompts();
 
     if (normalized.invalidCount > 0) {
       ui.validationNote.textContent = `${normalized.invalidCount} invalid question(s) were skipped.`;
@@ -221,10 +221,12 @@ function startQuiz() {
   state.wrongAnswers = 0;
   state.unansweredAnswers = 0;
   state.selectedOptionIndex = null;
+  state.timerExpired = false;
   state.hasAnswered = false;
   state.isChecking = false;
   state.pendingQuestionIndex = null;
   state.transitionQuestionIndex = null;
+  state.bonusItemIndex = 0;
   state.activeQuestionToken += 1;
 
   setScreen("quiz");
@@ -233,11 +235,16 @@ function startQuiz() {
 }
 
 function renderRoundOptions() {
-  if (!ui.roundOptions) {
+  renderRoundOptionsInto(ui.roundOptions);
+  renderRoundOptionsInto(ui.resultsRoundOptions);
+}
+
+function renderRoundOptionsInto(container) {
+  if (!container) {
     return;
   }
 
-  ui.roundOptions.innerHTML = "";
+  container.innerHTML = "";
 
   state.rounds.forEach((round, index) => {
     const button = document.createElement("button");
@@ -246,11 +253,26 @@ function renderRoundOptions() {
     button.textContent = round.title || `Round ${index + 1}`;
     button.title = round.subtitle || round.title || `Round ${index + 1}`;
     button.addEventListener("click", () => jumpToRound(round.id));
-    ui.roundOptions.appendChild(button);
+    container.appendChild(button);
   });
+
+  if (state.bonusRound) {
+    const bonusButton = document.createElement("button");
+    bonusButton.type = "button";
+    bonusButton.className = "round-option";
+    bonusButton.textContent = state.bonusRound.title || "3rd Round";
+    bonusButton.title = state.bonusRound.subtitle || state.bonusRound.title || "3rd Round";
+    bonusButton.addEventListener("click", () => jumpToRound(state.bonusRound.id || "round-3"));
+    container.appendChild(bonusButton);
+  }
 }
 
 function jumpToRound(roundId) {
+  if (state.bonusRound && roundId === (state.bonusRound.id || "round-3")) {
+    showResults(0);
+    return;
+  }
+
   const startIndex = state.questions.findIndex((question) => question.roundId === roundId);
   if (startIndex === -1) {
     return;
@@ -263,6 +285,9 @@ function jumpToRound(roundId) {
   state.isChecking = false;
   state.pendingQuestionIndex = null;
   state.transitionQuestionIndex = null;
+  state.bonusItemIndex = 0;
+  setScreen("quiz");
+  hideRoundTransition();
   loadQuestion();
   updateRoundOptionsActiveState();
 }
@@ -275,9 +300,10 @@ function loadQuestion() {
   }
 
   state.selectedOptionIndex = null;
+  state.timerExpired = false;
   state.hasAnswered = false;
   state.isChecking = false;
-  state.timeLeft = QUIZ_DURATION;
+  state.timeLeft = getQuestionDuration(question);
   state.activeQuestionToken += 1;
 
   ui.questionCounter.textContent = `Question ${state.currentQuestionIndex + 1} / ${state.questions.length}`;
@@ -333,18 +359,24 @@ function loadQuestion() {
 }
 
 function updateRoundOptionsActiveState() {
-  if (!ui.roundOptions) {
-    return;
-  }
-
   const currentQuestion = state.questions[state.currentQuestionIndex];
-  const currentRoundId = currentQuestion ? currentQuestion.roundId : null;
+  const currentRoundId = ui.resultsScreen.classList.contains("active")
+    ? (state.bonusRound?.id || "round-3")
+    : (currentQuestion ? currentQuestion.roundId : null);
 
-  Array.from(ui.roundOptions.querySelectorAll(".round-option")).forEach((button, index) => {
-    const round = state.rounds[index];
-    const isActive = round && round.id === currentRoundId;
-    button.classList.toggle("active", isActive);
-    button.setAttribute("aria-current", isActive ? "true" : "false");
+  [ui.roundOptions, ui.resultsRoundOptions].forEach((container) => {
+    if (!container) {
+      return;
+    }
+
+    Array.from(container.querySelectorAll(".round-option")).forEach((button, index) => {
+      const allRounds = [...state.rounds, state.bonusRound].filter(Boolean);
+      const round = allRounds[index];
+      const roundId = round?.id || (index === allRounds.length - 1 ? "round-3" : null);
+      const isActive = roundId === currentRoundId;
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-current", isActive ? "true" : "false");
+    });
   });
 }
 
@@ -469,27 +501,16 @@ function handleWrongAnswer(question) {
 }
 
 function handleTimeUp(token) {
-  if (state.hasAnswered || token !== state.activeQuestionToken) {
+  if (state.hasAnswered || state.timerExpired || token !== state.activeQuestionToken) {
     return;
   }
 
-  state.hasAnswered = true;
-  state.unansweredAnswers += 1;
+  state.timerExpired = true;
   stopTimer();
-  lockOptionButtons();
-
-  const question = state.questions[state.currentQuestionIndex];
-  const optionButtons = getOptionButtons();
-  optionButtons[question.correctAnswer].classList.add("correct");
+  playTimeUpBuzzer();
 
   ui.feedbackMessage.textContent = "⏰ Time's Up!";
-  ui.feedbackDetail.textContent = "You did not answer this question in time.";
-
-  maybeShowExplanation(question);
-
-  ui.checkBtn.disabled = false;
-  ui.checkBtn.textContent = "Next Question ->";
-  ui.checkBtn.dataset.mode = "next";
+  ui.feedbackDetail.textContent = "Time's up, still you can select answer.";
 }
 
 function maybeShowExplanation(question) {
@@ -525,36 +546,13 @@ function nextQuestion() {
   loadQuestion();
 }
 
-function showResults() {
+function showResults(startIndex = 0) {
   stopTimer();
   hideRoundTransition();
   setScreen("results");
-
-  const total = state.questions.length;
-  const percent = Math.round((state.correctAnswers / total) * 100);
-
-  ui.resultScore.textContent = `${state.correctAnswers} / ${total}`;
-  ui.resultPercent.textContent = `${percent}%`;
-  ui.statCorrect.textContent = String(state.correctAnswers);
-  ui.statWrong.textContent = String(state.wrongAnswers);
-  ui.statUnanswered.textContent = String(state.unansweredAnswers);
-  ui.statTotal.textContent = String(total);
-  ui.resultMessage.textContent = getPerformanceMessage(percent);
-
-  launchConfetti(45);
-}
-
-function getPerformanceMessage(percent) {
-  if (percent >= 90) {
-    return "🏆 Excellent!";
-  }
-  if (percent >= 70) {
-    return "🎉 Great Job!";
-  }
-  if (percent >= 50) {
-    return "👍 Good Effort!";
-  }
-  return "💪 Keep Practicing!";
+  state.bonusItemIndex = startIndex;
+  updateRoundOptionsActiveState();
+  renderBonusRoundItem();
 }
 
 function restartQuiz() {
@@ -565,10 +563,12 @@ function restartQuiz() {
   state.wrongAnswers = 0;
   state.unansweredAnswers = 0;
   state.selectedOptionIndex = null;
+  state.timerExpired = false;
   state.hasAnswered = false;
   state.isChecking = false;
   state.pendingQuestionIndex = null;
   state.transitionQuestionIndex = null;
+  state.bonusItemIndex = 0;
   state.activeQuestionToken += 1;
 
   setScreen("intro");
@@ -610,29 +610,40 @@ function getRoundLabel(question) {
   return question.roundTitle;
 }
 
-function renderBonusRoundPrompts() {
-  if (!ui.bonusRoundContainer) {
+function renderBonusRoundItem() {
+  if (!state.bonusRound || !state.bonusRoundItems.length) {
     return;
   }
 
-  const prompts = state.bonusRound?.prompts || [];
-  ui.bonusRoundContainer.innerHTML = "";
+  const item = state.bonusRoundItems[state.bonusItemIndex];
+  ui.bonusTitle.textContent = state.bonusRound.title || "3rd Round";
+  ui.bonusSubtitle.textContent = state.bonusRound.subtitle || "";
+  ui.bonusCounter.textContent = `Prompt ${state.bonusItemIndex + 1} / ${state.bonusRoundItems.length}`;
+  ui.bonusItemTitle.textContent = item.title || "Prasang";
+  ui.bonusItemPrompt.textContent = item.prompt || "";
+  ui.bonusImage.src = item.image || "";
+  ui.bonusImage.alt = item.title || "Round 3 prompt illustration";
+}
 
-  if (!prompts.length) {
+function nextBonusItem() {
+  if (!state.bonusRoundItems.length) {
+    restartQuiz();
     return;
   }
 
-  prompts.forEach((prompt, index) => {
-    const item = document.createElement("div");
-    item.className = "bonus-round-item";
-    item.textContent = `${index + 1}. ${prompt}`;
-    ui.bonusRoundContainer.appendChild(item);
-  });
+  state.bonusItemIndex += 1;
+  if (state.bonusItemIndex >= state.bonusRoundItems.length) {
+    restartQuiz();
+    return;
+  }
+
+  renderBonusRoundItem();
 }
 
 function startTimer(token) {
   stopTimer();
-  state.timeLeft = QUIZ_DURATION;
+  const question = state.questions[state.currentQuestionIndex];
+  state.timeLeft = getQuestionDuration(question);
   updateTimerUI();
 
   state.timerId = window.setInterval(() => {
@@ -667,7 +678,9 @@ function updateProgress() {
 function updateTimerUI() {
   ui.timerCenter.textContent = String(state.timeLeft);
 
-  const timerPercent = Math.max(0, state.timeLeft / QUIZ_DURATION);
+  const question = state.questions[state.currentQuestionIndex];
+  const duration = getQuestionDuration(question);
+  const timerPercent = Math.max(0, state.timeLeft / duration);
   const timerWidth = `${timerPercent * 100}%`;
   ui.timerLeftFill.style.width = timerWidth;
   ui.timerRightFill.style.width = timerWidth;
@@ -683,6 +696,11 @@ function updateTimerUI() {
     ui.timerShell.classList.add("warning");
     ui.timerProgress.classList.add("warning");
   }
+}
+
+function getQuestionDuration(question) {
+  const round = state.rounds.find((item) => item.id === question?.roundId);
+  return round?.durationSeconds || DEFAULT_QUIZ_DURATION;
 }
 
 function getOptionButtons() {
@@ -736,10 +754,6 @@ function launchConfetti(count = 26) {
 }
 
 function playSuccessSound() {
-  if (!state.soundEnabled) {
-    return;
-  }
-
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) {
@@ -769,6 +783,43 @@ function playSuccessSound() {
     };
   } catch (error) {
     console.warn("Audio feedback unavailable", error);
+  }
+}
+
+function playTimeUpBuzzer() {
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      return;
+    }
+
+    const audioContext = new AudioContextClass();
+    const schedule = [0, 0.22, 0.44];
+
+    schedule.forEach((offset) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const startTime = audioContext.currentTime + offset;
+      const endTime = startTime + 0.12;
+
+      oscillator.type = "square";
+      oscillator.frequency.setValueAtTime(210, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.08, startTime + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, endTime);
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(startTime);
+      oscillator.stop(endTime);
+    });
+
+    window.setTimeout(() => {
+      audioContext.close().catch(() => {});
+    }, 900);
+  } catch (error) {
+    console.warn("Time up buzzer unavailable", error);
   }
 }
 
@@ -813,12 +864,6 @@ function handleKeyboardControls(event) {
   }
 }
 
-function toggleSound() {
-  state.soundEnabled = !state.soundEnabled;
-  ui.soundToggle.textContent = `Sound: ${state.soundEnabled ? "On" : "Off"}`;
-  ui.soundToggle.setAttribute("aria-pressed", String(state.soundEnabled));
-}
-
 function escapeHtml(value) {
   return value
     .replace(/&/g, "&amp;")
@@ -831,8 +876,7 @@ function escapeHtml(value) {
 ui.startBtn.addEventListener("click", startQuiz);
 ui.checkBtn.addEventListener("click", onPrimaryAction);
 ui.continueRoundBtn.addEventListener("click", continueRound);
-ui.restartBtn.addEventListener("click", restartQuiz);
-ui.soundToggle.addEventListener("click", toggleSound);
+ui.bonusNextBtn.addEventListener("click", nextBonusItem);
 document.addEventListener("keydown", handleKeyboardControls);
 
 loadQuestions();
