@@ -108,7 +108,7 @@
         {
           "id": 16,
           "question": "What has a head and a tail but no body?",
-          "translation": "Coin / Sikka",
+          "translation": "जिसके सिर और पूँछ है, लेकिन शरीर नहीं है?",
           "answerMode": "text",
           "correctAnswerText": "Coin"
         },
@@ -129,7 +129,7 @@
         {
           "id": 19,
           "question": "What follows you during the day but disappears in the dark?",
-          "translation": "Shadow / Parchai",
+          "translation": "जो दिन में तुम्हारे पीछे चलता है, लेकिन अँधेरे में गायब हो जाता है?",
           "answerMode": "text",
           "correctAnswerText": "Shadow"
         },
@@ -150,36 +150,42 @@
         {
           "id": 22,
           "question": "What was Prabhudasbhai's birth date?",
+          "translation": "प्रभुदासभाई का जन्मदिन क्या था?",
           "answerMode": "text",
           "correctAnswerText": "23rd May 1934"
         },
         {
           "id": 23,
           "question": "Where was Prabhudasbhai born?",
+          "translation": "प्रभुदासभाई का जन्म कहाँ हुआ था?",
           "answerMode": "text",
           "correctAnswerText": "Asoj, Vadodara"
         },
         {
           "id": 24,
           "question": "Which were the favourite games of Prabhudasbhai?",
+          "translation": "प्रभुदासभाई के पसंदीदा खेल कौन-से थे?",
           "answerMode": "text",
           "correctAnswerText": "Cricket and Kabaddi"
         },
         {
           "id": 25,
           "question": "What was Guruhari P.P. Prabodh Swamiji's name prior to his initiation into sainthood (Purvashram Name)?",
+          "translation": "साधु जीवन ग्रहण करने से पहले गुरुदेव पी.पी. प्रबोध स्वामीजी का पुरूषाश्रम नाम क्या था?",
           "answerMode": "text",
           "correctAnswerText": "Narottambhai Dhanjibhai Trangadiya"
         },
         {
           "id": 26,
           "question": "Where was Narottambhai born?",
+          "translation": "नरोट्टमभाई का जन्म कहाँ हुआ था?",
           "answerMode": "text",
           "correctAnswerText": "Vanthli, Sorath"
         },
         {
           "id": 27,
           "question": "When did Guruhari Prabodh Swamiji get his Parshadi Diksha?",
+          "translation": "गुरुदेव प्रबोध स्वामीजी को पार्शादी दीक्षा कब मिली?",
           "answerMode": "text",
           "correctAnswerText": "01/06/1972"
         }
