@@ -260,15 +260,15 @@ function renderRoundOptionsInto(container) {
     const bonusButton = document.createElement("button");
     bonusButton.type = "button";
     bonusButton.className = "round-option";
-    bonusButton.textContent = state.bonusRound.title || "3rd Round";
-    bonusButton.title = state.bonusRound.subtitle || state.bonusRound.title || "3rd Round";
-    bonusButton.addEventListener("click", () => jumpToRound(state.bonusRound.id || "round-3"));
+    bonusButton.textContent = state.bonusRound.title || "4th Round";
+    bonusButton.title = state.bonusRound.subtitle || state.bonusRound.title || "4th Round";
+    bonusButton.addEventListener("click", () => jumpToRound(state.bonusRound.id || "round-4"));
     container.appendChild(bonusButton);
   }
 }
 
 function jumpToRound(roundId) {
-  if (state.bonusRound && roundId === (state.bonusRound.id || "round-3")) {
+  if (state.bonusRound && roundId === (state.bonusRound.id || "round-4")) {
     showResults(0);
     return;
   }
@@ -306,7 +306,10 @@ function loadQuestion() {
   state.timeLeft = getQuestionDuration(question);
   state.activeQuestionToken += 1;
 
-  ui.questionCounter.textContent = `Question ${state.currentQuestionIndex + 1} / ${state.questions.length}`;
+  const roundStartIndex = state.questions.findIndex((item) => item.roundId === question.roundId);
+  const roundQuestionCount = state.questions.filter((item) => item.roundId === question.roundId).length;
+  const roundQuestionIndex = state.currentQuestionIndex - roundStartIndex + 1;
+  ui.questionCounter.textContent = `Question ${roundQuestionIndex} / ${roundQuestionCount}`;
   ui.quizTitle.textContent = getRoundLabel(question);
   ui.quizSubtitle.textContent = question.roundSubtitle || "";
   ui.quizSubtitle.classList.toggle("hidden", !question.roundSubtitle);
@@ -361,7 +364,7 @@ function loadQuestion() {
 function updateRoundOptionsActiveState() {
   const currentQuestion = state.questions[state.currentQuestionIndex];
   const currentRoundId = ui.resultsScreen.classList.contains("active")
-    ? (state.bonusRound?.id || "round-3")
+    ? (state.bonusRound?.id || "round-4")
     : (currentQuestion ? currentQuestion.roundId : null);
 
   [ui.roundOptions, ui.resultsRoundOptions].forEach((container) => {
@@ -372,7 +375,7 @@ function updateRoundOptionsActiveState() {
     Array.from(container.querySelectorAll(".round-option")).forEach((button, index) => {
       const allRounds = [...state.rounds, state.bonusRound].filter(Boolean);
       const round = allRounds[index];
-      const roundId = round?.id || (index === allRounds.length - 1 ? "round-3" : null);
+      const roundId = round?.id || (index === allRounds.length - 1 ? "round-4" : null);
       const isActive = roundId === currentRoundId;
       button.classList.toggle("active", isActive);
       button.setAttribute("aria-current", isActive ? "true" : "false");
@@ -404,15 +407,7 @@ function isHindiText(value) {
 }
 
 function renderTextAnswerKite(question) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "text-answer-kite";
-
-  const answer = document.createElement("span");
-  answer.className = "text-answer-reveal hidden";
-  answer.textContent = question.correctAnswerText;
-
-  wrapper.appendChild(answer);
-  ui.optionsContainer.appendChild(wrapper);
+  ui.optionsContainer.innerHTML = "";
 }
 
 function checkAnswer() {
@@ -456,15 +451,17 @@ function checkAnswer() {
 function handleRevealAnswer(question) {
   ui.feedbackMessage.textContent = "";
   ui.feedbackDetail.textContent = "";
+  ui.optionsContainer.innerHTML = "";
 
-  const textAnswerKite = ui.optionsContainer.querySelector(".text-answer-kite");
-  if (textAnswerKite) {
-    const reveal = textAnswerKite.querySelector(".text-answer-reveal");
-    if (reveal) {
-      reveal.classList.remove("hidden");
-    }
-    textAnswerKite.classList.add("correct");
-  }
+  const wrapper = document.createElement("div");
+  wrapper.className = "text-answer-kite correct";
+
+  const answer = document.createElement("span");
+  answer.className = "text-answer-reveal";
+  answer.textContent = question.correctAnswerText;
+
+  wrapper.appendChild(answer);
+  ui.optionsContainer.appendChild(wrapper);
 }
 
 function handleCorrectAnswer(question) {
@@ -492,11 +489,6 @@ function handleWrongAnswer(question) {
     const optionButtons = getOptionButtons();
     optionButtons[state.selectedOptionIndex].classList.add("wrong");
     optionButtons[question.correctAnswer].classList.add("correct");
-  } else {
-    const textAnswerKite = ui.optionsContainer.querySelector(".text-answer-kite");
-    if (textAnswerKite) {
-      textAnswerKite.classList.add("wrong");
-    }
   }
 }
 
@@ -616,13 +608,13 @@ function renderBonusRoundItem() {
   }
 
   const item = state.bonusRoundItems[state.bonusItemIndex];
-  ui.bonusTitle.textContent = state.bonusRound.title || "3rd Round";
+  ui.bonusTitle.textContent = state.bonusRound.title || "4th Round";
   ui.bonusSubtitle.textContent = state.bonusRound.subtitle || "";
   ui.bonusCounter.textContent = `Prompt ${state.bonusItemIndex + 1} / ${state.bonusRoundItems.length}`;
   ui.bonusItemTitle.textContent = item.title || "Prasang";
   ui.bonusItemPrompt.textContent = item.prompt || "";
   ui.bonusImage.src = item.image || "";
-  ui.bonusImage.alt = item.title || "Round 3 prompt illustration";
+  ui.bonusImage.alt = item.title || "Round 4 prompt illustration";
 }
 
 function nextBonusItem() {

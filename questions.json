@@ -1,222 +1,89 @@
 {
-  "quizTitle": "Kon Banega Bhoolku",
+  "quizTitle": "QUIZ-O-MANIA - Pragat Sant Parampara",
   "rounds": [
     {
       "id": "round-1",
       "title": "1st Round",
-      "subtitle": "GK / History / Spiritual",
-      "durationSeconds": 45,
+      "subtitle": "Rapid Fire",
+      "durationSeconds": 60,
       "questions": [
-        {
-          "id": 1,
-          "question": "ISRO stands for:",
-          "options": ["Indian Space Research Organisation", "International Space Research Office", "Indian Scientific Research Organisation", "Indian Satellite Research Office"],
-          "correctAnswer": 0
-        },
-        {
-          "id": 2,
-          "question": "GST stands for:",
-          "options": ["General Sales Tax", "Goods and Services Tax", "Government Service Tax", "Goods Supply Tariff"],
-          "correctAnswer": 1
-        },
-        {
-          "id": 3,
-          "question": "RBI stands for:",
-          "options": ["Reserve Bank of India", "Regional Bank of India", "Reserve Bureau of India", "Rural Bank of India"],
-          "correctAnswer": 0
-        },
-        {
-          "id": 4,
-          "question": "How many days are there in a leap year?",
-          "options": ["365", "366", "364", "360"],
-          "correctAnswer": 1
-        },
-        {
-          "id": 5,
-          "question": "Which is the fastest land animal?",
-          "options": ["Panther", "Tiger", "Cheetah", "Leopard"],
-          "correctAnswer": 2
-        },
-        {
-          "id": 6,
-          "question": "What is the main source of energy for Earth?",
-          "options": ["The Moon", "The Sun", "Wind", "Water"],
-          "correctAnswer": 1
-        },
-        {
-          "id": 7,
-          "question": "Who was the first person to travel into space?",
-          "options": ["Neil Armstrong", "Yuri Gagarin", "Rakesh Sharma", "Buzz Aldrin"],
-          "correctAnswer": 1
-        },
-        {
-          "id": 8,
-          "question": "Shivaji Maharaj was crowned at which fort?",
-          "options": ["Pratapgad", "Raigad", "Sinhagad", "Panhala"],
-          "correctAnswer": 1
-        },
-        {
-          "id": 9,
-          "question": "Who was the first Prime Minister of independent India?",
-          "options": ["Rajendra Prasad", "Jawaharlal Nehru", "Lal Bahadur Shastri", "Sardar Patel"],
-          "correctAnswer": 1
-        },
-        {
-          "id": 10,
-          "question": "What is Lord Swaminarayan's birth date?",
-          "options": ["3rd April 1781", "3rd April 1782", "14th April 1781", "14th April 1782"],
-          "correctAnswer": 0
-        },
-        {
-          "id": 11,
-          "question": "What was Gunatitanand Swamiji's name prior to his initiation into sainthood (Purvashram Name)?",
-          "options": ["Jina Bhai", "Mulji Sharma", "Pragji", "Bholenath Sharma"],
-          "correctAnswer": 1
-        },
-        {
-          "id": 12,
-          "question": "At what age did Ghanshyam leave his house for van-vichran?",
-          "options": ["10 years", "12 years", "11 years", "9 years"],
-          "correctAnswer": 2
-        },
-        {
-          "id": 13,
-          "question": "Where was Mulji Sharma (Gunatitanand Swamiji) born?",
-          "options": ["Vanthali", "Dabhan", "Mahuva", "Bhadra village"],
-          "correctAnswer": 3
-        },
-        {
-          "id": 14,
-          "question": "What was Shastriji Maharaj's name prior to his initiation into sainthood (Purvashram Name)?",
-          "options": ["Govind bhai", "Dungar Patel", "Shravan Bhai", "Yagnapurush Das"],
-          "correctAnswer": 1
-        },
-        {
-          "id": 15,
-          "question": "What was Yogiji Maharaj's name prior to his initiation into sainthood (Purvashram Name)?",
-          "options": ["Jina bhai", "Dharmdev", "Gopaldas", "Dhoribhai"],
-          "correctAnswer": 0
-        }
+        { "id": 1, "question": "Swaminarayan Maha-Mantra kis gaon mein diya gaya?", "answerMode": "text", "correctAnswerText": "Fareni" },
+        { "id": 2, "question": "Shikshapatri mein kitne shlok hain?", "answerMode": "text", "correctAnswerText": "212" },
+        { "id": 3, "question": "Gunatitanand Swami ka purvashram naam?", "answerMode": "text", "correctAnswerText": "Mulji Sharma" },
+        { "id": 4, "question": "Gunatitanand Swami ko Bhagwadi Diksha kahan mili?", "answerMode": "text", "correctAnswerText": "Dabhan" },
+        { "id": 5, "question": "Shastriji Maharaj ka purvashram naam?", "answerMode": "text", "correctAnswerText": "Dungar Patel" },
+        { "id": 6, "question": "Shastriji Maharaj ne Pehli murti-pratishtha kahan ki?", "answerMode": "text", "correctAnswerText": "Bochasan" },
+        { "id": 7, "question": "Yogiji Maharaj ka purvashram naam?", "answerMode": "text", "correctAnswerText": "Jina Vasani" },
+        { "id": 8, "question": "Yogiji Maharaj ka janmasthan?", "answerMode": "text", "correctAnswerText": "Dhari" },
+        { "id": 9, "question": "Hariprasad Swamiji ka janmasthan?", "answerMode": "text", "correctAnswerText": "Asoj, Vadodara" },
+        { "id": 10, "question": "Prabhudas bhai ka birth date kya hai?", "answerMode": "text", "correctAnswerText": "23rd May 1937" },
+        { "id": 11, "question": "Guruhari Prabodh Swamiji ka purvashram naam?", "answerMode": "text", "correctAnswerText": "Narottambhai" },
+        { "id": 12, "question": "Guruhari Prabodh Swamiji ka birth date kya hai?", "answerMode": "text", "correctAnswerText": "17th August 1953" }
       ]
     },
     {
       "id": "round-2",
       "title": "2nd Round",
-      "subtitle": "Buzzer Round - Riddles + Spiritual",
-      "durationSeconds": 90,
+      "subtitle": "Select the Correct",
+      "durationSeconds": 45,
       "questions": [
-        {
-          "id": 16,
-          "question": "What has a head and a tail but no body?",
-          "translation": "जिसके सिर और पूँछ है, लेकिन शरीर नहीं है?",
-          "answerMode": "text",
-          "correctAnswerText": "Coin"
-        },
-        {
-          "id": 17,
-          "question": "What can fill a room but takes up no space?",
-          "translation": "ऐसी कौन-सी चीज़ है जो कमरा भर सकती है, लेकिन जगह नहीं घेरती?",
-          "answerMode": "text",
-          "correctAnswerText": "Light"
-        },
-        {
-          "id": 18,
-          "question": "Feed me and I live; give me a drink and I die. What am I?",
-          "translation": "मुझे खाना दो तो मैं जीवित रहता हूँ; मुझे पानी पिलाओ तो मैं मर जाता हूँ. मैं क्या हूँ?",
-          "answerMode": "text",
-          "correctAnswerText": "Fire"
-        },
-        {
-          "id": 19,
-          "question": "What follows you during the day but disappears in the dark?",
-          "translation": "जो दिन में तुम्हारे पीछे चलता है, लेकिन अँधेरे में गायब हो जाता है?",
-          "answerMode": "text",
-          "correctAnswerText": "Shadow"
-        },
-        {
-          "id": 20,
-          "question": "I am always coming, but I never arrive. What am I?",
-          "translation": "मैं हमेशा आ रहा हूँ, लेकिन कभी पहुँचता नहीं हूँ. मैं क्या हूँ?",
-          "answerMode": "text",
-          "correctAnswerText": "Tomorrow"
-        },
-        {
-          "id": 21,
-          "question": "The more you take, the more you leave behind. What are they?",
-          "translation": "आप जितना अधिक लेते जाते हैं, उतना ही अधिक पीछे छोड़ते जाते हैं. वे क्या हैं?",
-          "answerMode": "text",
-          "correctAnswerText": "Footsteps"
-        },
-        {
-          "id": 22,
-          "question": "What was Prabhudasbhai's birth date?",
-          "translation": "प्रभुदासभाई का जन्मदिन क्या था?",
-          "answerMode": "text",
-          "correctAnswerText": "23rd May 1934"
-        },
-        {
-          "id": 23,
-          "question": "Where was Prabhudasbhai born?",
-          "translation": "प्रभुदासभाई का जन्म कहाँ हुआ था?",
-          "answerMode": "text",
-          "correctAnswerText": "Asoj, Vadodara"
-        },
-        {
-          "id": 24,
-          "question": "Which were the favourite games of Prabhudasbhai?",
-          "translation": "प्रभुदासभाई के पसंदीदा खेल कौन-से थे?",
-          "answerMode": "text",
-          "correctAnswerText": "Cricket and Kabaddi"
-        },
-        {
-          "id": 25,
-          "question": "What was Guruhari P.P. Prabodh Swamiji's name prior to his initiation into sainthood (Purvashram Name)?",
-          "translation": "साधु जीवन ग्रहण करने से पहले गुरुदेव पी.पी. प्रबोध स्वामीजी का पुरूषाश्रम नाम क्या था?",
-          "answerMode": "text",
-          "correctAnswerText": "Narottambhai Dhanjibhai Trangadiya"
-        },
-        {
-          "id": 26,
-          "question": "Where was Narottambhai born?",
-          "translation": "नरोट्टमभाई का जन्म कहाँ हुआ था?",
-          "answerMode": "text",
-          "correctAnswerText": "Vanthli, Sorath"
-        },
-        {
-          "id": 27,
-          "question": "When did Guruhari Prabodh Swamiji get his Parshadi Diksha?",
-          "translation": "गुरुदेव प्रबोध स्वामीजी को पार्शादी दीक्षा कब मिली?",
-          "answerMode": "text",
-          "correctAnswerText": "01/06/1972"
-        }
+        { "id": 13, "question": "Bhagwan Swaminarayan ka janm kab hua?", "options": ["3 April 1781", "23 May 1892", "31 January 1865", "17 October 1785"], "correctAnswer": 0 },
+        { "id": 14, "question": "Bhagwan Swaminarayan ke samay kitne mandir bane?", "options": ["5", "6", "8", "10"], "correctAnswer": 1 },
+        { "id": 15, "question": "Gunatitanand Swami ke mata-pita ka naam?", "options": ["Dharmdev-Bhakti Mata", "Bholanath-Sakarba", "Dhoribhai-Hetba", "Devchandbhai-Puribaa"], "correctAnswer": 1 },
+        { "id": 16, "question": "Diksha ke baad Mulji Sharma ko kaunse naam mile?", "options": ["Yagnapurushdas-Shastriji", "Gyanjeevandas-Yogi", "Gunatitanand-Nirgunanand", "Sahajanand-Ramanand"], "correctAnswer": 2 },
+        { "id": 17, "question": "Shastriji Maharaj ko diksha ke baad kis naam se jana gaya?", "options": ["Yagnapurushdas Swami", "Nirgunanand Swami", "Gyanjeevan Das", "Sahajanand Swami"], "correctAnswer": 0 },
+        { "id": 18, "question": "Shastriji Maharaj ne kis upasana ka prachar-sthapana kiya?", "options": ["Akshar Purushottam Upasana", "Keval Bhakti Upasana", "Yoga Upasana", "Karma Upasana"], "correctAnswer": 0 },
+        { "id": 19, "question": "Yogiji Maharaj ko diksha ke baad kya naam diya gaya?", "options": ["Sadhu Gyanjeevan Das", "Yagnapurushdas", "Nirgunanand", "Prabhudasbhai"], "correctAnswer": 0 },
+        { "id": 20, "question": "Yogiji Maharaj ne kis Swami ki 40 saal seva ki?", "options": ["Vigyan Swami", "Gunatitanand Swami", "Ramanand Swami", "Maheshwaranand Swami"], "correctAnswer": 0 },
+        { "id": 21, "question": "Hariprasad Swamiji jab Sokhda aaye tab unke saath kitne sant the?", "options": ["39", "51", "70", "200"], "correctAnswer": 0 },
+        { "id": 22, "question": "Hariprasad Swamiji ne pehli baar kitne haribhakto ko ambrish diksha di?", "options": ["51", "21", "200", "101"], "correctAnswer": 0 },
+        { "id": 23, "question": "Prabodh Swamiji ka janmasthan?", "options": ["Dhari", "Vanthli", "Asoj", "Mahelav"], "correctAnswer": 1 },
+        { "id": 24, "question": "Prabodh Swamiji ki subah ki pooja ka samay?", "options": ["4:30 am", "6:00 am", "7:30 am", "8:30 am"], "correctAnswer": 2 }
+      ]
+    },
+    {
+      "id": "round-3",
+      "title": "3rd Round",
+      "subtitle": "Riddle / Paheli Round",
+      "durationSeconds": 60,
+      "questions": [
+        { "id": 25, "question": "Mere teen shabd hain: Niyam, Nischay aur Paksh. Main kiska jeevan sutra hoon?", "answerMode": "text", "correctAnswerText": "Shastriji Maharaj" },
+        { "id": 26, "question": "Ek saath 500 Paramhans aur 2,000 Sainto ko diksha, aur Vadtal mein 212 shloko wali Shikshapatri ki rachana karne wale?", "answerMode": "text", "correctAnswerText": "Sahajanand Swami Maharaj" },
+        { "id": 27, "question": "3 granthon mein doobna, 30 minute nirvikalp bhajan karna, aur 2 achhe sadhu tatha 4 achhe haribhakton ke saath jiv jodna. Poore samaj ko yeh teen aagyaein kis Guruhari ne di?", "answerMode": "text", "correctAnswerText": "Hariprasad Swamiji" },
+        { "id": 28, "question": "Jab Shreeji Maharaj ek ghar mein thal le rahe the, toh maa-baap ko unke chhote putra ko dekh yeh kahke chaunka diya: 'Yeh aapka putra Mulji nahi, balki hamara rehne ka sthan Akshardham hai.' Woh unke putra kon the?", "answerMode": "text", "correctAnswerText": "Gunatitanand Swami" },
+        { "id": 29, "question": "Har din 30 minute dhun/bhajan teen baar (subah, dopahar, shaam) aur 20 minute walking teen baar, saath mein raat 8:00 se 8:30 bajetak Swamini Vato. Yeh daily routine kis ka tha?", "answerMode": "text", "correctAnswerText": "Guruhari Prabodh Swami" },
+        { "id": 30, "question": "'Jogi aapde Rot laghadvanache' - chhota sa vakya par badi bhakti. Yeh aagya kisne kisi ko di?", "answerMode": "text", "correctAnswerText": "Shastriji Maharaj ne Yogiji Maharaj ko" },
+        { "id": 31, "question": "Bochasan, Sarangpur, Gondal, Atladhara aur Gadhada in jagahon par mandiron ka nirman kisne karwaya?", "answerMode": "text", "correctAnswerText": "Shastriji Maharaj" },
+        { "id": 32, "question": "Main Prabodh Swamiji ka bhajan hoon; mere naam mein Smruti ke gaan ki baat hai. Main kya hoon?", "answerMode": "text", "correctAnswerText": "Kariye Smruti Na Gaan" },
+        { "id": 33, "question": "2020 New Zealand Suvarna Tula ka sutra tha aur nimitt-bhav sikhata hai. Sutra kya hai?", "answerMode": "text", "correctAnswerText": "Hu toh Nimit Matra" }
       ]
     }
   ],
   "bonusRound": {
-    "id": "round-3",
-    "title": "3rd Round",
-    "subtitle": "Prasang Round - 3 Prasang, 1 from each team",
+    "id": "round-4",
+    "title": "4th Round",
+    "subtitle": "Prasang Round - 3 slides, 2 pictures on each slide",
     "items": [
       {
         "title": "Bhagwan Swaminarayan and Gunatitanand Swami",
-        "prompt": "Share 1 prasang about Bhagwan Swaminarayan or Gunatitanand Swami.",
+        "prompt": "Share one prasang about Bhagwan Swaminarayan or Gunatitanand Swami.",
         "image": "assets/round3/2.jpeg"
       },
       {
         "title": "Shastriji Maharaj and Yogiji Maharaj",
-        "prompt": "Share 1 prasang about Shastriji Maharaj or Yogiji Maharaj.",
+        "prompt": "Share one prasang about Shastriji Maharaj or Yogiji Maharaj.",
         "image": "assets/round3/81R8Czrx3FL._SY879_.jpg"
       },
       {
-        "title": "Guruhari P.P. Hariprasad Swamiji Maharaj and H.D.H. Prabodhjivan Swamiji (Prabodh Swamiji)",
-        "prompt": "Share 1 prasang about Guruhari P.P. Hariprasad Swamiji Maharaj or H.D.H. Prabodhjivan Swamiji (Prabodh Swamiji).",
+        "title": "Hariprasad Swamiji and Prabodh Swamiji",
+        "prompt": "Share one prasang about Hariprasad Swamiji or Prabodh Swamiji.",
         "image": "assets/round3/default.jpg"
       }
     ],
     "prompts": [
-      "Bhagwan Swaminarayan / Gunatitanand Swamiji - share 1 prasang",
-      "Shastriji Maharaj / Yogiji Maharaj - share 1 prasang",
-      "Guruhari P.P. Hariprasad Swamiji Maharaj / H.D.H. Prabodhjivan Swamiji (Prabodh Swamiji) - share 1 prasang"
+      "Bhagwan Swaminarayan / Gunatitanand Swami",
+      "Shastriji Maharaj / Yogiji Maharaj",
+      "Hariprasad Swamiji / Prabodh Swamiji"
     ]
   }
 }
